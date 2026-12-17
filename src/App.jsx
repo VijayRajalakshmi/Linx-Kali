@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   Wrench,
   Activity,
+  Wifi,
 } from 'lucide-react';
 import { KALI_TOOLS } from './data/kaliTools';
 import { KALI_CATEGORIES } from './data/categories';
@@ -16,9 +17,11 @@ import { TerminalLab } from './components/TerminalLab';
 import { PlaybooksView } from './components/PlaybooksView';
 import { UtilitiesView } from './components/UtilitiesView';
 import { ServerCheckView } from './components/ServerCheckView';
+import { WiresharkView } from './components/WiresharkView';
 
 const TABS = [
   { id: 'arsenal', label: 'Arsenal', icon: Layers },
+  { id: 'wireshark', label: 'Wireshark', icon: Wifi },
   { id: 'server-check', label: 'Server Check', icon: Activity },
   { id: 'builder', label: 'Command Builder', icon: Sliders },
   { id: 'terminal', label: 'Lab Terminal', icon: Terminal },
@@ -118,6 +121,10 @@ export default function App() {
 
         {activeTab === 'playbooks' && (
           <PlaybooksView onInspectTool={handleInspectFromPlaybook} />
+        )}
+
+        {activeTab === 'wireshark' && (
+          <WiresharkView onRunInTerminal={handleRunInTerminal} />
         )}
 
         {activeTab === 'server-check' && (
