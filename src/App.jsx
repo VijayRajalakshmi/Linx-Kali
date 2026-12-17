@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Shield,
   Layers,
   Sliders,
   Terminal,
@@ -11,6 +10,7 @@ import {
 } from 'lucide-react';
 import { KALI_TOOLS } from './data/kaliTools';
 import { KALI_CATEGORIES } from './data/categories';
+import { BrandLogo } from './components/BrandLogo';
 import { ArsenalView } from './components/ArsenalView';
 import { CommandBuilder } from './components/CommandBuilder';
 import { TerminalLab } from './components/TerminalLab';
@@ -61,9 +61,7 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
-          <div className="brand-badge">
-            <Shield size={19} />
-          </div>
+          <BrandLogo size={38} />
           <div>
             <div className="brand-title">
               <span>KALI // ARSENAL</span>
